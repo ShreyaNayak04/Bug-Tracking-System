@@ -1,0 +1,42 @@
+I want to create an bug tracking application, Where there are users, porjects, bugs, entitties, the schema i sattached in the docs@docs/schema.txt . I hasve attched the ux for th design layout. I need basic operations, the main usp will be having role based actiosn and viewing of the screen and as per the ux provided. I will also adding the actions which are allowed for the roles. This projhect is simple and effective demonstraion fo the backend. Make sure have some descent level fo designing and colors,: the belwo are about the screen and layout
+
+The default page for the proejct will be the Login screen, After the login the user will be redirected to the dashbaord page where there ae 3 sectiosn, foirst is the top navbar does do anything left side we have the dashbvaord text and right sid ewe have the lgout action. The main section is divided into 2 parts the sidebar and the content sections. Side bar has the Overview, Users, projects, Bugs and the botom Lgout. So the Users tab is only available to the MANAGER role. Understnad the project and rquiement. for the creating of the projects, users, bigs, we will be having the modal components. instead of the pages. For the Project vie details one page and the bugs details page. Where for th ebugs we have update status only. The manager can only do the CRUD.
+
+Make sure to use proper enums, constants, and compoennts filder stucturing and have the apis calls using the actions, and Have the respiroty pattern for each of the modules
+
+
+const roleActions = {
+    ADMIN: [
+      { label: "Create User", handler: () => openModal("createUser"), color: "#10b981" },
+      { label: "View All Users", handler: getUsers, color: "#3b82f6" },
+      { label: "Get User By Id", handler: () => openModal("getUserDetails"), color: "#8b5cf6" },
+      { label: "Update User", handler: () => openModal("updateUser"), color: "#f59e0b" },
+      { label: "Delete User", handler: () => openModal("deleteUser"), color: "#ef4444" },
+    ],
+    MANAGER: [
+      { label: "Assign Bug", handler: () => openModal("assignBug"), color: "#8b5cf6" },
+      { label: "View All Bugs", handler: viewBugs, color: "#3b82f6" },
+      { label: "Add Project", handler: () => openModal("addProject"), color: "#10b981" },
+      { label: "View Projects", handler: viewProjects, color: "#3b82f6" },
+      { label: "View Project Details", handler: () => openModal("viewProjectDetails"), color: "#06b6d4" },
+      { label: "View Bugs by Status", handler: () => openModal("viewBugsByStatus"), color: "#06b6d4" },
+      { label: "Assign User to Module", handler: () => openModal("assignUserToModule"), color: "#8b5cf6" },
+    ],
+    DEVELOPER: [
+      { label: "View Assigned Bugs", handler: viewAssignedBugs, color: "#3b82f6" },
+      { label: "Update Bug Status", handler: () => openModal("updateBugStatus"), color: "#f59e0b" },
+      { label: "Add Module", handler: () => openModal("addModule"), color: "#10b981" },
+      { label: "View Projects", handler: viewProjects, color: "#3b82f6" },
+      { label: "View Project Details", handler: () => openModal("viewProjectDetails"), color: "#06b6d4" },
+    ],
+    TESTER: [
+      { label: "Create Bug", handler: () => openModal("createBug"), color: "#10b981" },
+      { label: "Update Bug Status", handler: () => openModal("updateBugStatus"), color: "#f59e0b" },
+      { label: "View All Bugs", handler: viewBugs, color: "#3b82f6" },
+    ],
+  };
+
+
+  Ignore the action func, we need to create our won as per or structure. The main thing is keep the projects simple. I need to send it other DEVELOPER
+  so need for any fancy impolementation simple is enough
+  

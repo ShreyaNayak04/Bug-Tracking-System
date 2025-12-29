@@ -1,0 +1,201 @@
+POST - http://localhost:8082/api/auth/login
+
+{
+    "token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJtYW5hZ2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY1MDk3MTIyLCJleHAiOjE3NjUxODM1MjJ9.QjzbQyaXy2bVSkZMgeJFG6o4C4UIL0ZZaMdqq3YResASb-Br0OQXVXszQr33ikNEHtOLhoc65A3zysGB48SfQw",
+    "userId": 1,
+    "name": "Ayush",
+    "role": "MANAGER"
+}
+
+
+GET - http://localhost:8082/api/users
+
+[
+    {
+        "id": 1,
+        "name": "Ayush",
+        "email": "manager@example.com",
+        "role": "MANAGER"
+    },
+    {
+        "id": 2,
+        "name": "Prajwal",
+        "email": "developer@example.com",
+        "role": "DEVELOPER"
+    },
+    {
+        "id": 3,
+        "name": "Shreya",
+        "email": "tester@example.com",
+        "role": "TESTER"
+    },
+    {
+        "id": 4,
+        "name": "Tabraiz",
+        "email": "dev2@example.com",
+        "role": "DEVELOPER"
+    }
+]
+
+GET - http://localhost:8082/api/users/1
+
+{
+    "id": 1,
+    "name": "Ayush",
+    "email": "manager@example.com",
+    "role": "MANAGER"
+}
+
+
+POST - http://localhost:8082/api/users
+
+Body -
+	 {
+        "id": 6,
+        "name": "Ayush2",
+        "email": "manager2@example.com",
+        "role": "MANAGER",
+        "password" :"123456"
+    }
+
+
+PUT - http://localhost:8082/api/users/6
+
+Body - 
+	 {
+        "id": 6,
+        "name": "aayushh222",
+        "email": "manager2@example.com",
+        "role": "MANAGER",
+        "password" :"123456"
+    }
+
+
+DELETE - http://localhost:8082/api/users/6
+
+
+GET - http://localhost:8082/api/projects
+
+[
+    {
+        "id": 11,
+        "name": "Sample Project",
+        "description": "A demo project for bug tracking",
+        "assignedUserId": 1
+    },
+    {
+        "id": 12,
+        "name": "Mobile App",
+        "description": "Bug tracking for mobile development",
+        "assignedUserId": 2
+    },
+    {
+        "id": 13,
+        "name": "Web Portal",
+        "description": "Portal enhancements and issues",
+        "assignedUserId": 3
+    },
+    {
+        "id": 14,
+        "name": "API Backend",
+        "description": "Backend services and API bugs",
+        "assignedUserId": 4
+    }
+]
+
+GET - http://localhost:8082/api/projects/11
+
+{
+    "id": 11,
+    "name": "Sample Project",
+    "description": "A demo project for bug tracking",
+    "assignedUserId": {
+        "id": 1,
+        "name": "Ayush",
+        "email": "manager@example.com",
+        "password": "123",
+        "role": "MANAGER"
+    }
+}
+
+
+
+GET - http://localhost:8082/api/bugs
+
+[
+    {
+        "id": 21,
+        "title": "Login Issue",
+        "description": "User cannot log in",
+        "status": "OPEN",
+        "priority": "HIGH",
+        "projectId": 11,
+        "createdAt": "2025-12-06T14:47:52.925",
+        "updatedAt": "2025-12-06T14:47:52.925",
+        "assignedUserId": 2
+    },
+    {
+        "id": 22,
+        "title": "Crash on Save",
+        "description": "App crashes when saving data",
+        "status": "IN_PROGRESS",
+        "priority": "CRITICAL",
+        "projectId": 12,
+        "createdAt": "2025-12-06T14:47:59.33",
+        "updatedAt": "2025-12-06T14:47:59.33",
+        "assignedUserId": 4
+    },
+    {
+        "id": 23,
+        "title": "UI Misalignment",
+        "description": "Buttons not aligned on the dashboard",
+        "status": "OPEN",
+        "priority": "LOW",
+        "projectId": 13,
+        "createdAt": "2025-12-06T14:48:05.749",
+        "updatedAt": "2025-12-06T14:48:05.749",
+        "assignedUserId": 3
+    },
+    {
+        "id": 24,
+        "title": "API Timeout",
+        "description": "API response too slow",
+        "status": "RESOLVED",
+        "priority": "MEDIUM",
+        "projectId": 14,
+        "createdAt": "2025-12-06T14:48:10.873",
+        "updatedAt": "2025-12-06T14:48:10.873",
+        "assignedUserId": 2
+    }
+]
+
+GET - http://localhost:8082/api/bugs/21
+
+{
+    "id": 21,
+    "title": "Login Issue",
+    "description": "User cannot log in",
+    "status": "OPEN",
+    "priority": "HIGH",
+    "assignedUser": {
+        "id": 2,
+        "name": "Prajwal",
+        "email": "developer@example.com",
+        "password": "1234",
+        "role": "DEVELOPER"
+    },
+    "project": {
+        "id": 11,
+        "name": "Sample Project",
+        "description": "A demo project for bug tracking",
+        "assignedUserId": {
+            "id": 1,
+            "name": "Ayush",
+            "email": "manager@example.com",
+            "password": "123",
+            "role": "MANAGER"
+        }
+    },
+    "createdAt": "2025-12-06T14:47:52.925",
+    "updatedAt": "2025-12-06T14:47:52.925"
+}
